@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { FileText, Bookmark, Heart, HelpCircle, BookOpen, Settings, Sparkles, Flower2, Route, Footprints, X, Lock } from "lucide-react";
+import { FileText, Bookmark, Heart, HelpCircle, BookOpen, Settings, Sparkles, Flower2, Route, Footprints, ListChecks, X, Lock } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "@/contexts/AuthContext";
 import { canOpenPath } from "@/components/RequireAccess";
@@ -12,6 +12,7 @@ interface Props {
 
 const menuItems = [
   { path: "/script", label: "Script Library", icon: FileText },
+  { path: "/parayanam-guide", label: "Parayanam Guide", icon: ListChecks },
   { path: "/journeys", label: "Guided Journeys", icon: Footprints },
   { path: "/festivals", label: "Festival Parayanams", icon: Sparkles },
   { path: "/prasadam", label: "Prasadam Guide", icon: Flower2 },
@@ -48,7 +49,7 @@ export default function MoreMenu({ open, onClose }: Props) {
             </div>
             <nav className="px-3 pb-2 space-y-1">
               {menuItems.map((item) =>
-                canOpenPath(item.path, { isMember, progressAccess, memberOnlyPaths }) ? (
+                canOpenPath(item.path === "/parayanam-guide" ? "/script" : item.path, { isMember, progressAccess, memberOnlyPaths }) ? (
                   <Link key={item.path} to={item.path} onClick={onClose}
                     className="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-sans text-foreground hover:bg-muted/60 transition-colors">
                     <item.icon className="h-5 w-5 text-muted-foreground" />

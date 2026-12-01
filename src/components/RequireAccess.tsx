@@ -20,12 +20,18 @@ export function canOpenPath(
  * Wraps every page inside Layout. Screens marked members-only in feature_gates
  * quietly send the user to Home when they may not open them. No message is shown.
  */
-export default function RequireAccess({ children }: { children: React.ReactNode }) {
+export default function RequireAccess({
+  children,
+  accessPath,
+}: {
+  children: React.ReactNode;
+  accessPath?: string;
+}) {
   const { loading, isMember, progressAccess, memberOnlyPaths } = useAuth();
   const location = useLocation();
 
   if (loading) return null;
-  if (!canOpenPath(location.pathname, { isMember, progressAccess, memberOnlyPaths })) {
+  if (!canOpenPath(accessPath ?? location.pathname, { isMember, progressAccess, memberOnlyPaths })) {
     return <Navigate to="/" replace />;
   }
   return <>{children}</>;

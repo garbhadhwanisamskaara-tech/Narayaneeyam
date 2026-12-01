@@ -25,6 +25,7 @@ import AdminFestivalsPage from "./pages/AdminFestivalsPage";
 import AdminContentPage from "./pages/AdminContentPage";
 import AdminRoute from "./components/AdminRoute";
 import RequireCapability from "@/components/RequireCapability";
+import RequireAccess from "@/components/RequireAccess";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
 import JoinGroupPage from "./pages/JoinGroupPage";
 import GroupsPage from "./pages/GroupsPage";
@@ -58,6 +59,7 @@ import BlogPostPage from "./pages/blog/BlogPostPage";
 import PrivacyPage from "./pages/PrivacyPage";
 import SankalpaMomentPage from "./pages/SankalpaMomentPage";
 import ShlokasPage from "./pages/ShlokasPage";
+import ParayanamGuidePage from "./pages/ParayanamGuidePage";
 
 import CreateParayanamPage from "./pages/CreateParayanamPage";
 
@@ -95,6 +97,7 @@ const App = () => {
                   <Route path="/chant/:dashakamNo" element={<ChantPage />} />
                   
                   <Route path="/script" element={<ScriptPage />} />
+                  <Route path="/parayanam-guide" element={<RequireAccess accessPath="/script"><ParayanamGuidePage /></RequireAccess>} />
                   <Route path="/progress" element={<DashboardPage />} />
                   <Route path="/dashboard" element={<DashboardPage />} />
                   <Route path="/listen" element={<PodcastPage />} />
