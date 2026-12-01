@@ -94,5 +94,11 @@
 - [x] Add the home-garden opt-in and the live-only bloom-mode choice to the wizard, restored from a draft and saved on the parayanam row.
 - [x] Verify both in the live wizard: the garden opt-in shows for any Guru, the bloom choice only for live parayanams, and the saved row carries the chosen values.
 
+# Parayanam Guide
+
+- [ ] Copy the supplied checklist data exactly and add the guide cards and collapsible checklists.
+- [ ] Add the More-menu item and route using the Script Library premium gate.
+- [ ] Load, optimistically update, and clear the signed-in user's checklist ticks; verify tests and preview behavior.
+
 
 
