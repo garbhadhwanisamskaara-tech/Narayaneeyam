@@ -86,7 +86,7 @@ function SelfJoinCard({ item, onResolved }: { item: Discoverable; onResolved: ()
         throw new Error(joinData?.error || joinErr?.message || "Could not join this parayanam");
       }
 
-      if (item.participation_type === "PAID") {
+      if (item.participation_type === "PAID" || joinData?.requested === true) {
         setBusy(false);
         setRequestReceived(true);
         return;
