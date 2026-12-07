@@ -100,5 +100,9 @@
 - [ ] Add the More-menu item and route using the Script Library premium gate.
 - [ ] Load, optimistically update, and clear the signed-in user's checklist ticks; verify tests and preview behavior.
 
+# New priority: Razorpay brief
+
+- [ ] Review and complete the newly uploaded Razorpay request before resuming the Parayanam Guide.
+
 
 
