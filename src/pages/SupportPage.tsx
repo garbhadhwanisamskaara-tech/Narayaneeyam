@@ -629,6 +629,19 @@ export default function SupportPage() {
                     namaste@narayaneeyam.app
                   </a>
                 </div>
+                <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border/60 pt-3 text-[11px] font-sans">
+                  <Link to="/privacy" className="text-muted-foreground hover:text-primary transition-colors">
+                    Privacy Policy
+                  </Link>
+                  <span aria-hidden="true" className="text-muted-foreground/50">·</span>
+                  <Link to="/terms" className="text-muted-foreground hover:text-primary transition-colors">
+                    Terms &amp; Conditions
+                  </Link>
+                  <span aria-hidden="true" className="text-muted-foreground/50">·</span>
+                  <Link to="/contact" className="text-muted-foreground hover:text-primary transition-colors">
+                    Contact
+                  </Link>
+                </div>
               </div>
 
               {loading ? (

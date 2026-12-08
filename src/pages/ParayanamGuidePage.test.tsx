@@ -56,6 +56,7 @@ vi.mock("@/integrations/supabase/client", () => ({
 
 const planning = PARAYANAM_CHECKLISTS.find((checklist) => checklist.id === "planning");
 const planningItemCount = planning?.groups.reduce((count, group) => count + group.items.length, 0) ?? 0;
+const planningIndex = PARAYANAM_CHECKLISTS.findIndex((checklist) => checklist.id === "planning");
 
 beforeEach(() => {
   mocks.user = { id: "member-1" };
@@ -100,7 +101,8 @@ describe("Parayanam Guide", () => {
     fireEvent.click(savedItem);
     await waitFor(() => expect(mocks.rows.some((row) => row.item_id === "plan-10-14-1")).toBe(false));
 
-    fireEvent.click(screen.getByRole("button", { name: "Clear all" }));
+    // Every checklist card renders its own "Clear all"; pick the Planning one by position.
+    fireEvent.click(screen.getAllByRole("button", { name: "Clear all" })[planningIndex]);
     await waitFor(() => {
       expect(screen.getByText(`0 / ${planningItemCount} done`)).toBeTruthy();
       expect(mocks.rows.filter((row) => row.checklist_id === "planning")).toHaveLength(0);
