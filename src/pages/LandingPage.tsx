@@ -7,6 +7,7 @@ import SEO from "@/components/SEO";
 import LandingBlog, { blogJsonLd } from "@/components/LandingBlog";
 import InstagramFollow from "@/components/InstagramFollow";
 import LandingFlute from "@/components/LandingFlute";
+import { usePlatform } from "@/hooks/usePlatform";
 
 import "./LandingPage.css";
 
@@ -161,6 +162,7 @@ const stories = [
 
 export default function LandingPage() {
   const navigate = useNavigate();
+  const platform = usePlatform();
   const observerRef = useRef<IntersectionObserver | null>(null);
   const [festivalMessage, setFestivalMessage] = useState<string | null>(null);
 
@@ -623,6 +625,11 @@ export default function LandingPage() {
           <button onClick={() => scrollTo("benefits")}>Stories</button>
           <button onClick={() => navigate("/blog")}>Blog</button>
           <button onClick={() => navigate("/privacy")}>Privacy Policy</button>
+          <button onClick={() => navigate("/terms")}>Terms &amp; Conditions</button>
+          <button onClick={() => navigate("/contact")}>Contact</button>
+          {platform === "WEB" && (
+            <button onClick={() => navigate("/refund-policy")}>Refund Policy</button>
+          )}
           <button onClick={goAuth}>Sign In</button>
         </div>
 
