@@ -145,7 +145,7 @@ export default function PrivacyPage() {
                 <strong>Razorpay:</strong> for confirming participation in some group parayanams.
               </li>
               <li>
-                <strong>Supabase (via Lovable Cloud):</strong> for secure database hosting, authentication,
+                <strong>Supabase:</strong> for secure database hosting, authentication,
                 file storage, and serverless functions. Supabase stores user data on our behalf and is bound
                 by its own security and privacy commitments.
               </li>
@@ -156,6 +156,11 @@ export default function PrivacyPage() {
                 commitments.
               </li>
             </ul>
+            <p>
+              We also use service providers for website hosting, file storage and delivery, email delivery
+              (such as sign-in and service emails), Google Sign-In and app distribution through Google Play.
+              They receive only the information needed to do their job.
+            </p>
             <p>
               We may also share information if required by law, to protect our rights, or to keep the app
               safe for all users.
