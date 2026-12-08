@@ -94,20 +94,18 @@
 - [x] Add the home-garden opt-in and the live-only bloom-mode choice to the wizard, restored from a draft and saved on the parayanam row.
 - [x] Verify both in the live wizard: the garden opt-in shows for any Guru, the bloom choice only for live parayanams, and the saved row carries the chosen values.
 
-# Parayanam Guide
+# Parayanam Guide (deferred)
 
-- [ ] Copy the supplied checklist data exactly and add the guide cards and collapsible checklists.
-- [ ] Add the More-menu item and route using the Script Library premium gate.
-- [ ] Load, optimistically update, and clear the signed-in user's checklist ticks; verify tests and preview behavior.
+- [ ] Resume the checklist page after the user asks for it again; current scope is limited to three public legal pages.
 
 # Public legal pages (current request)
 
-- [ ] Read the supplied document and add only /terms, /refund-policy, and /contact with the exact requested copy and existing Privacy page styling.
-- [ ] Verify direct URL access without sign-in and confirm no other page was changed.
+- [x] Read the supplied document and add only /terms, /refund-policy, and /contact with the exact requested copy and existing Privacy page styling.
+- [x] Verify direct URL access without sign-in and confirm no other page was changed.
 
 # Earlier Razorpay brief
 
-- [ ] Superseded by the current narrower request; do not resume unless asked.
+- [x] Superseded by the current narrower request; do not resume unless asked.
 
 
 
