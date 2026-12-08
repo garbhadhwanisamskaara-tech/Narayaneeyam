@@ -100,9 +100,14 @@
 - [ ] Add the More-menu item and route using the Script Library premium gate.
 - [ ] Load, optimistically update, and clear the signed-in user's checklist ticks; verify tests and preview behavior.
 
-# New priority: Razorpay brief
+# Public legal pages (current request)
 
-- [ ] Review and complete the newly uploaded Razorpay request before resuming the Parayanam Guide.
+- [ ] Read the supplied document and add only /terms, /refund-policy, and /contact with the exact requested copy and existing Privacy page styling.
+- [ ] Verify direct URL access without sign-in and confirm no other page was changed.
+
+# Earlier Razorpay brief
+
+- [ ] Superseded by the current narrower request; do not resume unless asked.
 
 
 

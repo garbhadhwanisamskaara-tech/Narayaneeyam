@@ -57,6 +57,9 @@ import NotFound from "./pages/NotFound";
 import BlogIndexPage from "./pages/blog/BlogIndexPage";
 import BlogPostPage from "./pages/blog/BlogPostPage";
 import PrivacyPage from "./pages/PrivacyPage";
+import TermsPage from "./pages/TermsPage";
+import RefundPolicyPage from "./pages/RefundPolicyPage";
+import ContactPage from "./pages/ContactPage";
 import SankalpaMomentPage from "./pages/SankalpaMomentPage";
 import ShlokasPage from "./pages/ShlokasPage";
 import ParayanamGuidePage from "./pages/ParayanamGuidePage";
@@ -88,6 +91,9 @@ const App = () => {
             <Route path="/blog" element={<BlogIndexPage />} />
             <Route path="/blog/:slug" element={<BlogPostPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />
+            <Route path="/terms" element={<TermsPage />} />
+            <Route path="/refund-policy" element={<RefundPolicyPage />} />
+            <Route path="/contact" element={<ContactPage />} />
 
             <Route path="/challenges/sankalpa" element={<SankalpaMomentPage />} />
             <Route path="/*" element={
