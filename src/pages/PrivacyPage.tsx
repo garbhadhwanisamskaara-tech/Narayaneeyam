@@ -60,7 +60,7 @@ export default function PrivacyPage() {
           <span className="text-xs font-sans uppercase tracking-[0.2em] text-secondary">Legal</span>
           <h1 className="font-display text-3xl sm:text-4xl text-primary mt-3 mb-3">Privacy Policy</h1>
           <div className="mx-auto h-[2px] w-20 bg-gradient-gold rounded-full mb-3" />
-          <p className="text-sm font-sans text-muted-foreground">Last updated: 9 October 2026</p>
+          <p className="text-sm font-sans text-muted-foreground">Last updated: 7 December 2026</p>
         </header>
 
         <p className="text-sm font-sans text-muted-foreground mb-8">
@@ -98,7 +98,7 @@ export default function PrivacyPage() {
                 your account and keep your progress safe.
               </li>
               <li>
-                <strong>Payment information:</strong> Some group parayanams ask for a contribution, which is paid outside the app through a secure payment page provided by Razorpay. We never see or store card, UPI or bank details. When a payment is made, Razorpay shares with us the payment status, amount and reference, and the email address and phone number entered by the person who paid, which we use only to confirm the participant's place and to answer questions about the payment.
+                <strong>Participation confirmation:</strong> For some group parayanams, our service provider Razorpay shares with us a confirmation status and reference, and the email address and phone number entered by the participant, which we use only to confirm the participant's place and to answer questions about it.
               </li>
               <li>
                 <strong>Parayanam participation:</strong> We store your invitation, acceptance, and Guru approval
@@ -125,7 +125,7 @@ export default function PrivacyPage() {
             <p>We use the information we collect for these purposes:</p>
             <ul className="list-disc pl-5 space-y-2">
               <li>To provide the app's core features: chanting, audio playback, progress tracking, and group parayanam.</li>
-              <li>To confirm participation in group parayanams that ask for a contribution.</li>
+              <li>To confirm participation in group parayanams.</li>
               <li>To send you reminders, festival alerts, and gentle nudges about your practice (only if you opt in).</li>
               <li>To improve the app, fix issues, and understand how devotees use the features we build.</li>
               <li>To communicate with you about your account, support requests, or important policy updates.</li>
@@ -142,7 +142,7 @@ export default function PrivacyPage() {
             </p>
             <ul className="list-disc pl-5 space-y-2">
               <li>
-                <strong>Razorpay:</strong> for processing contributions made outside the app.
+                <strong>Razorpay:</strong> for confirming participation in some group parayanams.
               </li>
               <li>
                 <strong>Supabase (via Lovable Cloud):</strong> for secure database hosting, authentication,
@@ -203,6 +203,10 @@ export default function PrivacyPage() {
                 namaste@narayaneeyam.app
               </a>.
             </p>
+            <p>
+              To raise a grievance about how we handle your data, write to namaste@narayaneeyam.app with the
+              subject 'Privacy request'.
+            </p>
           </div>
         </section>
 
@@ -210,9 +214,13 @@ export default function PrivacyPage() {
           <h2 className="font-display text-xl text-primary mb-3">7. Children's Privacy</h2>
           <div className="font-sans text-foreground/80 leading-relaxed space-y-3">
             <p>
-              Sriman Narayaneeyam is not directed at children under 13. We do not knowingly collect personal
-              information from children under 13. If you believe we have collected such information, please
+              Sriman Narayaneeyam is not directed at children under 18. We do not knowingly collect personal
+              information from children under 18. If you believe we have collected such information, please
               contact us and we will delete it promptly.
+            </p>
+            <p>
+              We do not knowingly collect personal information from anyone under 18 without a parent or
+              guardian's consent.
             </p>
           </div>
         </section>
