@@ -256,6 +256,18 @@ export default function AuthPage() {
             <Link to="/privacy" className="text-primary hover:underline">
               Privacy Policy
             </Link>
+            <span aria-hidden="true" className="mx-1 text-muted-foreground/60">
+              ·
+            </span>
+            <Link to="/terms" className="text-primary hover:underline">
+              Terms &amp; Conditions
+            </Link>
+            <span aria-hidden="true" className="mx-1 text-muted-foreground/60">
+              ·
+            </span>
+            <Link to="/contact" className="text-primary hover:underline">
+              Contact
+            </Link>
           </p>
 
           {showResend && mode === "signin" && (
