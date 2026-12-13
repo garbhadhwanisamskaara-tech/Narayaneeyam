@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { Flower2, Lock } from "lucide-react";
+import { useState } from "react";
+import { Flower2, Lock, X } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 
 /**
@@ -9,14 +10,24 @@ import { useAuth } from "@/contexts/AuthContext";
  */
 export default function OwnParayanamCard() {
   const { user, canCreate } = useAuth();
-  if (!user) return null;
+  const [dismissed, setDismissed] = useState(false);
+  if (!user || dismissed) return null;
 
   return (
-    <div className="rounded-xl border border-primary/30 bg-primary/5 p-5">
+    <div className="relative rounded-xl border border-primary/30 bg-primary/5 p-5">
+      <button
+        type="button"
+        aria-label="Close sadhana plan box"
+        title="Close"
+        onClick={() => setDismissed(true)}
+        className="absolute right-1 top-1 z-10 flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground hover:bg-primary/10 hover:text-foreground"
+      >
+        <X className="h-4 w-4" aria-hidden="true" />
+      </button>
       <div className="flex items-start gap-4">
         <Flower2 className="h-6 w-6 text-primary shrink-0 mt-0.5" />
         <div className="flex-1 min-w-0">
-          <p className="font-display text-base font-semibold text-foreground">Your sadhana plan</p>
+          <p className="pr-6 font-display text-base font-semibold text-foreground">Your sadhana plan</p>
           <div className="mt-4">
             {canCreate ? (
               <Link
