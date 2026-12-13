@@ -18,3 +18,4 @@
 
 - The database adds the group owner automatically to SAME_FOR_ALL parayanams, so in the wizard the owner is never invited (null passed to inviteParticipants), never counted as invited, and the include-myself checkbox is hidden; RELAY and other modes keep the checkbox as is.
 - Parayanam Guide access reuses the Script Library gate for both navigation and route checks, keeping premium access consistent without a new database gate.
+- The Home header registration indicator uses a per-user React Query cache of the existing Nithya registration RPC, with no automatic refetch or retry, so navigation does not repeat the lookup.

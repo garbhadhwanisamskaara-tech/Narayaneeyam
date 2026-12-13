@@ -28,6 +28,7 @@ import NotificationBell from "@/components/NotificationBell";
 import SubscriptionBanner from "@/components/SubscriptionBanner";
 import PwaInstallBanner from "@/components/PwaInstallBanner";
 import PaidParayanamBadge from "@/components/PaidParayanamBadge";
+import { useNithyaRegistration } from "@/hooks/useNithyaRegistration";
 import { SUBSCRIPTION_ENABLED } from "@/config/features";
 import {
   DropdownMenu,
@@ -55,6 +56,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     return false;
   });
   const { user, displayName, signOut, loading, isEmailVerified, progressAccess } = useAuth();
+  const showNithyaRegistration = useNithyaRegistration(loading ? undefined : user?.id, location.pathname);
+  const registrationLine = showNithyaRegistration ? (
+    <span className="pointer-events-none absolute right-0 top-full mt-2 whitespace-nowrap text-right font-sans text-[9px] max-[360px]:text-[8px] lg:text-[10px] leading-tight text-gold">
+      ★ Registered for Nithya Narayaneeyam 2027
+    </span>
+  ) : null;
 
   const toggleTheme = () => {
     const next = !isDark;
@@ -161,6 +168,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
             {!loading && user ? (
+              <div className="relative">
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <button
@@ -220,6 +228,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
+              {registrationLine}
+              </div>
             ) : !loading ? (
               <Link
                 to="/auth"
@@ -247,6 +257,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     <PaidParayanamBadge />
                   </div>
                 )}
+                {registrationLine}
               </div>
             )}
           </div>
