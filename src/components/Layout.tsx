@@ -58,7 +58,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const { user, displayName, signOut, loading, isEmailVerified, progressAccess } = useAuth();
   const showNithyaRegistration = useNithyaRegistration(loading ? undefined : user?.id, location.pathname);
   const registrationLine = showNithyaRegistration ? (
-    <span className="pointer-events-none absolute right-0 top-full mt-2 whitespace-nowrap text-right font-sans text-[9px] max-[360px]:text-[8px] lg:text-[10px] leading-tight text-gold">
+    <span className="ml-auto block w-fit whitespace-nowrap rounded-full bg-secondary px-2.5 py-0.5 text-right font-sans text-[12px] lg:text-[13px] font-semibold leading-tight text-peacock">
       ★ Registered for Nithya Narayaneeyam 2027
     </span>
   ) : null;
@@ -228,7 +228,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
-              {registrationLine}
               </div>
             ) : !loading ? (
               <Link
@@ -257,11 +256,16 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     <PaidParayanamBadge />
                   </div>
                 )}
-                {registrationLine}
               </div>
             )}
           </div>
         </div>
+
+        {registrationLine && (
+          <div className="container mx-auto px-3 sm:px-4 pb-2">
+            {registrationLine}
+          </div>
+        )}
 
         {mobileOpen && (
           <motion.nav
