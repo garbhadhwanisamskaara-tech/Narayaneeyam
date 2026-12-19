@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -111,6 +112,18 @@ export default function Index() {
   const progress = getProgress();
   const showNithyaOrientation = Date.now() < new Date("2026-12-20T21:30:00+05:30").getTime();
   const { user, isMember, progressAccess, memberOnlyPaths } = useAuth();
+  const { data: nithyaRequestPending } = useQuery({
+    queryKey: ["nithya-request-pending", user?.id],
+    enabled: Boolean(user?.id),
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc("my_nithya_request_pending");
+      if (error) throw error;
+      return data === true;
+    },
+    staleTime: Infinity,
+    gcTime: Infinity,
+    retry: false,
+  });
   const [showAbout, setShowAbout] = useState(false);
   const [showMore, setShowMore] = useState(false);
   // Permanent dismiss flag from profiles — once true the card never shows again.
@@ -293,6 +306,17 @@ export default function Index() {
                   Join Meeting
                 </a>
               </div>
+            </div>
+          )}
+          {nithyaRequestPending === true && (
+            <div className="mb-4 rounded-xl border border-primary/30 bg-primary/5 p-4 shadow-sm">
+              <p className="font-display text-base font-semibold text-foreground">Nithya Narayaneeyam 2027</p>
+              <p className="mt-1 font-sans text-sm text-muted-foreground">
+                You asked to join. Your place is not yet confirmed.
+              </p>
+              <Link to="/support" className="mt-2 inline-block font-sans text-xs text-primary hover:underline">
+                Have a question? Contact support
+              </Link>
             </div>
           )}
           <OwnParayanamCard />
