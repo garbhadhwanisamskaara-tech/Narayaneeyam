@@ -23,6 +23,7 @@ import {
   Route,
   X,
   Lock,
+  Video,
 } from "lucide-react";
 import { getProgress } from "@/lib/progress";
 import heroBg from "@/assets/hero-bg.jpg";
@@ -108,6 +109,7 @@ export default function Index() {
   ];
 
   const progress = getProgress();
+  const showNithyaOrientation = Date.now() < new Date("2026-12-20T21:30:00+05:30").getTime();
   const { user, isMember, progressAccess, memberOnlyPaths } = useAuth();
   const [showAbout, setShowAbout] = useState(false);
   const [showMore, setShowMore] = useState(false);
@@ -272,6 +274,27 @@ export default function Index() {
 
       <section className="container mx-auto px-4 mt-4 mb-8 relative z-20">
         <div className="mx-auto max-w-2xl">
+          {showNithyaOrientation && (
+            <div className="mb-4 rounded-xl border border-primary/30 bg-primary/5 p-4 shadow-sm">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="min-w-0">
+                  <p className="font-display text-base font-semibold text-foreground">
+                    Nithya Narayaneeyam 2027 Orientation
+                  </p>
+                  <p className="mt-1 font-sans text-sm text-muted-foreground">7:30 pm IST · 20th Dec</p>
+                </div>
+                <a
+                  href="https://meet.google.com/oih-spxw-tzm"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-gradient-peacock px-4 py-2 font-sans text-sm font-semibold text-primary-foreground hover:opacity-90"
+                >
+                  <Video className="h-4 w-4" aria-hidden="true" />
+                  Join on Google Meet
+                </a>
+              </div>
+            </div>
+          )}
           <OwnParayanamCard />
         </div>
       </section>
