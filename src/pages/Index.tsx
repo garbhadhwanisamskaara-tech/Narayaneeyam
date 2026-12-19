@@ -290,7 +290,7 @@ export default function Index() {
                   className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-gradient-peacock px-4 py-2 font-sans text-sm font-semibold text-primary-foreground hover:opacity-90"
                 >
                   <Video className="h-4 w-4" aria-hidden="true" />
-                  Join on Google Meet
+                  Join Meeting
                 </a>
               </div>
             </div>
