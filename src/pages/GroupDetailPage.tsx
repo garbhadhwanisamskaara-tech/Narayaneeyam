@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useParams, Link, useNavigate, useSearchParams } from "react-router-dom";
 import {
   ArrowLeft,
@@ -43,8 +43,9 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Separator } from "@/components/ui/separator";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Select, SelectContent, SelectGroup, SelectLabel, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
+import { defaultGroupParayanam, groupParayanamsByDate } from "@/lib/groupParayanamPicker";
 
 // Copy for the "How group parayanam works" help panel. Kept in one place so it is easy to tweak after review.
 const STATUS_LABEL: Record<ParticipantStatus, string> = {
@@ -107,10 +108,12 @@ export default function GroupDetailPage() {
   const sessionParam = searchParams.get("session");
   const [selectedSessionId, setSelectedSessionId] = useState<string | null>(sessionParam);
   const [pickerTouched, setPickerTouched] = useState(!!sessionParam);
+  const [completedOpen, setCompletedOpen] = useState(false);
   // Owner-only garden view toggle: "mine" = personal garden, "group" = group-aggregate garden.
   const [ownerGardenView, setOwnerGardenView] = useState<"mine" | "group">("mine");
 
   const { parayanams, loading: loadingParayanams, refresh: refreshParayanams } = useGroupParayanams(groupId);
+  const parayanamGroups = useMemo(() => groupParayanamsByDate(parayanams), [parayanams]);
   const { members, loading: loadingMembers, error: membersError, refresh: refreshMembers } = useGroupMembers(
     groupId,
     selectedSessionId,
@@ -166,8 +169,7 @@ export default function GroupDetailPage() {
     };
   }, [selectedSessionId]);
 
-  // Default selection: the group's active pointer when it is in the list,
-  // otherwise the most recent parayanam. Explicit picks always win afterwards.
+  // Prefer current, then upcoming, then completed. Explicit picks still win.
   useEffect(() => {
     if (loadingParayanams) return;
     if (!parayanams.length) {
@@ -181,16 +183,17 @@ export default function GroupDetailPage() {
 
     if (sessionParam && parayanams.some((p) => p.session_id === sessionParam)) {
       setSelectedSessionId(sessionParam);
+      if (parayanamGroups.completed.some((p) => p.session_id === sessionParam)) setCompletedOpen(true);
       return;
     }
 
-    const active = group?.active_challenge_session_id;
-    const fallback = parayanams[0].session_id;
-    setSelectedSessionId(active && parayanams.some((p) => p.session_id === active) ? active : fallback);
+    const fallback = defaultGroupParayanam(parayanamGroups);
+    setSelectedSessionId(fallback?.session_id ?? null);
+    setCompletedOpen(!parayanamGroups.inProgress.length && !parayanamGroups.startingSoon.length);
   }, [
     parayanams,
     loadingParayanams,
-    group?.active_challenge_session_id,
+    parayanamGroups,
     pickerTouched,
     selectedSessionId,
     sessionParam,
@@ -635,16 +638,60 @@ export default function GroupDetailPage() {
                       }}
                     >
                       <SelectTrigger className="font-sans text-sm">
-                        <SelectValue placeholder="Select a parayanam" />
+                        <SelectValue placeholder="Select a parayanam">
+                          {selectedParayanam ? parayanamLabel(selectedParayanam) : undefined}
+                        </SelectValue>
                       </SelectTrigger>
                       <SelectContent>
-                        {parayanams.map((p) => (
-                          <SelectItem key={p.session_id} value={p.session_id}>
-                            {parayanamLabel(p)}
-                          </SelectItem>
+                        {([
+                          ["In progress", parayanamGroups.inProgress],
+                          ["Starting soon", parayanamGroups.startingSoon],
+                        ] as const).filter(([, rows]) => rows.length > 0).map(([heading, rows]) => (
+                          <SelectGroup key={heading}>
+                            <SelectLabel className="text-xs text-muted-foreground">{heading}</SelectLabel>
+                            {rows.map((p) => (
+                              <SelectItem key={p.session_id} value={p.session_id}>
+                                {parayanamLabel(p)}
+                              </SelectItem>
+                            ))}
+                          </SelectGroup>
                         ))}
                       </SelectContent>
                     </Select>
+                    {parayanamGroups.completed.length > 0 && (
+                      <div className="mt-3">
+                        <button
+                          type="button"
+                          className="flex w-full items-center justify-between gap-2 py-2 text-left font-sans text-sm text-muted-foreground"
+                          aria-expanded={completedOpen}
+                          aria-controls="completed-parayanams"
+                          onClick={() => setCompletedOpen((open) => !open)}
+                        >
+                          Completed parayanams ({parayanamGroups.completed.length})
+                          <ChevronDown className={cn("h-4 w-4 shrink-0 transition-transform", completedOpen && "rotate-180")} />
+                        </button>
+                        {completedOpen && (
+                          <div id="completed-parayanams" className="space-y-1">
+                            {parayanamGroups.completed.map((p) => (
+                              <button
+                                key={p.session_id}
+                                type="button"
+                                aria-pressed={selectedSessionId === p.session_id}
+                                className={cn("w-full rounded-md border border-border px-3 py-2 text-left font-sans text-sm break-words hover:bg-accent", selectedSessionId === p.session_id && "border-primary bg-primary/5")}
+                                onClick={() => {
+                                  setPickerTouched(true);
+                                  setSelectedSessionId(p.session_id);
+                                  setParayanamMembersOpen(false);
+                                  setRefreshKey((k) => k + 1);
+                                }}
+                              >
+                                {parayanamLabel(p)}
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
