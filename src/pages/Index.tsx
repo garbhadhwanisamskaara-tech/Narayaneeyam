@@ -110,7 +110,7 @@ export default function Index() {
   ];
 
   const progress = getProgress();
-  const showNithyaOrientation = Date.now() < new Date("2026-12-20T21:30:00+05:30").getTime();
+  const showNithyaOrientation = Date.now() < new Date("2026-12-26T23:30:00+05:30").getTime();
   const { user, isMember, progressAccess, memberOnlyPaths } = useAuth();
   const { data: nithyaRequestPending } = useQuery({
     queryKey: ["nithya-request-pending", user?.id],
@@ -292,18 +292,19 @@ export default function Index() {
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
                   <p className="font-display text-base font-semibold text-foreground">
-                    Nithya Narayaneeyam 2027 Orientation
+                    Nithya Narayaneeyam Orientation
                   </p>
-                  <p className="mt-1 font-sans text-sm text-muted-foreground">7:30 pm IST · 20th Dec</p>
+                  <p className="mt-1 font-sans text-sm text-muted-foreground">Aligned to North America time zone</p>
+                  <p className="mt-1 font-sans text-sm text-muted-foreground">Sat 26 Dec, 9:30 pm IST (11:00 am ET · 8:00 am PT)</p>
                 </div>
                 <a
-                  href="https://meet.google.com/oih-spxw-tzm"
+                  href="https://meet.google.com/ctr-npnd-fby"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-gradient-peacock px-4 py-2 font-sans text-sm font-semibold text-primary-foreground hover:opacity-90"
                 >
                   <Video className="h-4 w-4" aria-hidden="true" />
-                  Join Meeting
+                  Join meeting
                 </a>
               </div>
             </div>
