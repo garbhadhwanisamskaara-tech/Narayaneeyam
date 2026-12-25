@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { ChevronLeft, History } from "lucide-react";
+import GroupedParayanamList from "@/components/GroupedParayanamList";
+import { defaultGroupParayanam, groupParayanamsByDate } from "@/lib/groupParayanamPicker";
 import { useMyGardenSessions } from "@/hooks/useMyGardenSessions";
 import { useSessionGarden } from "@/hooks/useSessionGarden";
 import DashakamGarden from "@/components/DashakamGarden";
@@ -27,9 +28,7 @@ interface Props {
  * they're on. Unlike the shared group garden, this view renders only the
  * user's own bloom state per dashakam: bud or full bloom, 0/1 or 1/1.
  *
- * A "View past gardens" link switches to completed group parayanams, shown
- * read-only: the final bloom state exactly as it stood, with no
- * tap-to-complete interaction at all.
+ * The shared date-grouped picker keeps completed gardens reachable read-only.
  */
 export default function MyGardenDialog({
   open,
@@ -38,30 +37,29 @@ export default function MyGardenDialog({
   initialSessionLabel,
   ownerReport,
 }: Props) {
-  const { sessions, loading: sessionsLoading } = useMyGardenSessions();
-  const { sessions: pastSessions, loading: pastLoading } = useMyGardenSessions({ view: "completed" });
+  const { sessions, loading: sessionsLoading } = useMyGardenSessions({ view: "all" });
   const [selectedSessionId, setSelectedSessionId] = useState<string | null>(null);
-  const [viewingPast, setViewingPast] = useState(false);
+  const grouped = groupParayanamsByDate(sessions);
+  const viewingPast = grouped.completed.some(s => s.id === selectedSessionId);
   const [gardenView, setGardenView] = useState<"mine" | "group">("mine");
 
   // Fresh picker state each time the dialog opens.
   useEffect(() => {
     if (!open) {
       setSelectedSessionId(null);
-      setViewingPast(false);
       setGardenView("mine");
     } else if (initialSessionId) {
       setSelectedSessionId(initialSessionId);
     }
   }, [initialSessionId, open]);
 
-  // A single active parayanam skips the picker entirely (past view always
-  // shows its own list, even with one entry, so the way back stays visible).
   useEffect(() => {
-    if (open && !viewingPast && !selectedSessionId && sessions.length === 1) setSelectedSessionId(sessions[0].id);
-  }, [open, viewingPast, selectedSessionId, sessions]);
+    if (open && !sessionsLoading && !initialSessionId && !selectedSessionId) {
+      setSelectedSessionId(defaultGroupParayanam(groupParayanamsByDate(sessions))?.id ?? null);
+    }
+  }, [open, sessionsLoading, initialSessionId, selectedSessionId, sessions]);
 
-  const { tiles, blooms, occurrences, loading, pending, toggleDashakam, bloomMode } =
+  const { tiles, occurrences, loading, pending, toggleDashakam, bloomMode } =
     useSessionGarden(selectedSessionId);
 
 
@@ -81,88 +79,43 @@ export default function MyGardenDialog({
     return m;
   }, [tiles]);
 
-  const activeList = viewingPast ? pastSessions : sessions;
-  const selectedSession = activeList.find((s) => s.id === selectedSessionId);
+  const selectedSession = sessions.find((s) => s.id === selectedSessionId);
   const selectedLabel = selectedSession?.label ?? initialSessionLabel;
-  const picking = selectedSessionId === null && (viewingPast || activeList.length > 1);
-  const groupOccurrences = ownerReport?.aggregateGarden.map((item) => ({
+  const selectedOwnerReport = ownerReport?.session_id === selectedSessionId ? ownerReport : null;
+  const groupOccurrences = selectedOwnerReport?.aggregateGarden.map((item) => ({
     key: item.key,
     dashakamNo: item.dashakamNo,
     scheduledDate: item.scheduledDate,
   }));
-  const groupBlooms = new Map(ownerReport?.aggregateGarden.map((item) => [item.key, item.percent]) ?? []);
+  const groupBlooms = new Map(selectedOwnerReport?.aggregateGarden.map((item) => [item.key, item.percent]) ?? []);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[85vh] max-w-lg overflow-y-auto">
-        {picking ? (
-          <>
-            <DialogHeader>
-              <DialogTitle className="font-display text-lg font-semibold">
-                {viewingPast ? "Past gardens" : "Which parayanam?"}
-              </DialogTitle>
-              <DialogDescription className="font-sans text-sm">
-                {viewingPast
-                  ? "Look back at the final bloom of a completed parayanam."
-                  : "Choose the parayanam whose garden you'd like to update."}
-              </DialogDescription>
-            </DialogHeader>
-            {viewingPast && (
-              <button
-                type="button"
-                onClick={() => setViewingPast(false)}
-                className="inline-flex items-center gap-1 self-start font-sans text-xs font-semibold text-muted-foreground transition-colors hover:text-primary"
-              >
-                <ChevronLeft className="h-3.5 w-3.5" /> Back to active parayanams
+        <DialogHeader>
+          <DialogTitle className="font-display text-lg font-semibold">My Dashakam Garden</DialogTitle>
+          <DialogDescription className="font-sans text-sm">Choose a parayanam to see its garden.</DialogDescription>
+        </DialogHeader>
+        {!sessionsLoading && (
+          <GroupedParayanamList
+            items={sessions}
+            selectedId={selectedSessionId}
+            getId={s => s.id}
+            renderItem={s => (
+              <button key={s.id} type="button" aria-pressed={selectedSessionId === s.id}
+                onClick={() => setSelectedSessionId(s.id)}
+                className={`w-full rounded-xl border px-4 py-3 text-left font-sans text-sm font-semibold transition-colors hover:border-primary ${selectedSessionId === s.id ? "border-primary bg-primary/5" : "border-border bg-muted/30"}`}>
+                {s.label}
               </button>
             )}
-            <div className="mt-2 space-y-2">
-              {activeList.map((s) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={() => setSelectedSessionId(s.id)}
-                  className="w-full rounded-xl border border-border bg-muted/30 px-4 py-3 text-left font-sans text-sm font-semibold text-foreground transition-colors hover:border-primary"
-                >
-                  {s.label}
-                </button>
-              ))}
-              {viewingPast && !pastLoading && pastSessions.length === 0 && (
-                <p className="py-4 text-center font-sans text-sm text-muted-foreground">
-                  No completed parayanams yet — your finished gardens will appear here.
-                </p>
-              )}
-            </div>
-            {!viewingPast && (
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedSessionId(null);
-                  setViewingPast(true);
-                }}
-                className="mt-3 inline-flex items-center gap-1.5 self-center font-sans text-xs font-semibold text-muted-foreground transition-colors hover:text-primary"
-              >
-                <History className="h-3.5 w-3.5" /> View past gardens
-              </button>
-            )}
-          </>
-        ) : (
+          />
+        )}
+        {!sessionsLoading && !sessions.length && !initialSessionId && (
+          <p className="py-4 text-center font-sans text-sm text-muted-foreground">No parayanams yet — your gardens will appear here.</p>
+        )}
+        {selectedSessionId && (
           <>
-            <DialogHeader>
-              <DialogTitle className="sr-only">My Dashakam Garden</DialogTitle>
-              <div className="flex items-center gap-3">
-                {(viewingPast || sessions.length > 1) && (
-                  <button
-                    type="button"
-                    onClick={() => setSelectedSessionId(null)}
-                    className="inline-flex items-center gap-1 self-start font-sans text-xs font-semibold text-muted-foreground transition-colors hover:text-primary"
-                  >
-                    <ChevronLeft className="h-3.5 w-3.5" /> {viewingPast ? "Past gardens" : "Switch parayanam"}
-                  </button>
-                )}
-              </div>
-            </DialogHeader>
-            {!viewingPast && ownerReport && (
+            {!viewingPast && selectedOwnerReport && (
               <div className="mx-auto inline-flex rounded-lg border border-border bg-background p-1">
                 <Button
                   type="button"
@@ -184,7 +137,7 @@ export default function MyGardenDialog({
             )}
             {viewingPast ? (
               <DashakamGarden
-                blooms={blooms}
+                blooms={myBlooms}
                 occurrences={occurrences}
                 loading={loading}
                 title={selectedLabel ?? "Past garden"}
@@ -192,7 +145,7 @@ export default function MyGardenDialog({
                 bloomMode={bloomMode}
               />
 
-            ) : ownerReport && gardenView === "group" ? (
+            ) : selectedOwnerReport && gardenView === "group" ? (
               <DashakamGarden
                 blooms={groupBlooms}
                 occurrences={groupOccurrences}
@@ -214,16 +167,6 @@ export default function MyGardenDialog({
                   bloomMode={bloomMode}
                 />
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedSessionId(null);
-                    setViewingPast(true);
-                  }}
-                  className="mt-3 inline-flex w-full items-center justify-center gap-1.5 font-sans text-xs font-semibold text-muted-foreground transition-colors hover:text-primary"
-                >
-                  <History className="h-3.5 w-3.5" /> View past gardens
-                </button>
               </>
             )}
           </>

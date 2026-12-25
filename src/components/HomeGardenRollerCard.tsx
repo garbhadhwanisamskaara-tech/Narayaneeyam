@@ -8,6 +8,8 @@ import { HIDDEN_SESSION_STATES_FILTER } from "@/lib/parayanamFilters";
 import { Button } from "@/components/ui/button";
 import Lotus from "@/components/Lotus";
 import MyGardenDialog from "@/components/MyGardenDialog";
+import GroupedParayanamList from "@/components/GroupedParayanamList";
+import { defaultGroupParayanam, groupParayanamsByDate } from "@/lib/groupParayanamPicker";
 import { hiddenHomeGardensToday, hideHomeGardenToday } from "@/lib/homeGardenDismiss";
 
 interface HomeGardenSession {
@@ -15,6 +17,8 @@ interface HomeGardenSession {
   parayanam_name: string | null;
   bloom_mode: string | null;
   group_id: string | null;
+  start_date: string | null;
+  end_date: string | null;
   groups: { group_name: string } | null;
 }
 
@@ -171,17 +175,12 @@ export default function HomeGardenRollerCard() {
           if (!cancelled) setResult({ userId, sessions: [] });
           return;
         }
-        const yesterday = new Intl.DateTimeFormat("en-CA", {
-          timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit",
-        }).format(new Date(Date.now() - 24 * 60 * 60 * 1000));
         const { data, error } = await supabase
           .from("challenge_sessions")
-          .select("id, parayanam_name, bloom_mode, group_id, groups(group_name)")
+          .select("id, parayanam_name, bloom_mode, group_id, start_date, end_date, groups(group_name)")
           .in("id", ids)
           .not("technical_state", "in", HIDDEN_SESSION_STATES_FILTER)
           .eq("show_garden_on_home", true)
-          .is("completed_at", null)
-          .or(`end_date.is.null,end_date.gte.${yesterday}`)
           .order("created_at", { ascending: false });
         if (error) throw error;
         const rows = (data ?? []) as unknown as (Omit<HomeGardenSession, "groups"> & {
@@ -214,13 +213,19 @@ export default function HomeGardenRollerCard() {
     return () => { cancelled = true; };
   }, [userId]);
 
+  useEffect(() => {
+    if (!result || result.userId !== userId) return;
+    const visible = result.sessions.filter(session => !hiddenHomeGardensToday().includes(session.id));
+    setOpenId(defaultGroupParayanam(groupParayanamsByDate(visible))?.id ?? null);
+  }, [result, userId]);
+
   const sessions = (result?.userId === userId ? result?.sessions ?? [] : [])
     .filter((session) => !hiddenToday.includes(session.id));
   if (!sessions.length) return null;
 
   return (
     <div className="mx-auto w-full max-w-md space-y-3">
-      {sessions.map((session) => (
+      <GroupedParayanamList items={sessions} selectedId={openId} getId={session => session.id} renderItem={(session) => (
         <GardenRoller
           key={session.id}
           session={session}
@@ -233,7 +238,7 @@ export default function HomeGardenRollerCard() {
             if (openId === session.id) setOpenId(null);
           }}
         />
-      ))}
+      )} />
       {dialogSession && (
         <MyGardenDialog
           open

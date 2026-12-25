@@ -92,7 +92,7 @@ export default function NotificationBell() {
   } = useMyAwaitingContributions();
   const { alerts } = useTicketReplyAlerts();
   const { todayRows, pendingRows } = useMyDashakamQueue();
-  const { sessions: personalSessions } = useMyGardenSessions();
+  const { sessions: personalSessions } = useMyGardenSessions({ view: "all" });
   const { isDismissed, dismiss } = useDismissedNotifications();
 
   const visibleInvites = invites.filter((i) => !isDismissed(`invite:${i.id}`));

@@ -1,12 +1,15 @@
-import type { GroupParayanam } from "@/hooks/useGroupParayanams";
+export interface ParayanamDates {
+  start_date?: string | null;
+  end_date?: string | null;
+}
 
-export function groupParayanamsByDate(parayanams: GroupParayanam[], now = new Date()) {
+export function groupParayanamsByDate<T extends ParayanamDates>(parayanams: T[], now = new Date()) {
   const today = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit",
   }).format(now);
-  const inProgress: GroupParayanam[] = [];
-  const startingSoon: GroupParayanam[] = [];
-  const completed: GroupParayanam[] = [];
+  const inProgress: T[] = [];
+  const startingSoon: T[] = [];
+  const completed: T[] = [];
   for (const parayanam of parayanams) {
     if (parayanam.start_date && parayanam.start_date > today) {
       startingSoon.push(parayanam);
@@ -17,7 +20,7 @@ export function groupParayanamsByDate(parayanams: GroupParayanam[], now = new Da
       inProgress.push(parayanam);
     }
   }
-  const byStart = (a: GroupParayanam, b: GroupParayanam) =>
+  const byStart = (a: T, b: T) =>
     (a.start_date ?? "9999-12-31").localeCompare(b.start_date ?? "9999-12-31");
   inProgress.sort(byStart);
   startingSoon.sort(byStart);
@@ -25,6 +28,6 @@ export function groupParayanamsByDate(parayanams: GroupParayanam[], now = new Da
   return { inProgress, startingSoon, completed };
 }
 
-export function defaultGroupParayanam(groups: ReturnType<typeof groupParayanamsByDate>) {
+export function defaultGroupParayanam<T extends ParayanamDates>(groups: { inProgress: T[]; startingSoon: T[]; completed: T[] }) {
   return groups.inProgress[0] ?? groups.startingSoon[0] ?? groups.completed[0] ?? null;
 }

@@ -1,3 +1,4 @@
+import GroupedParayanamList from "@/components/GroupedParayanamList";
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -246,9 +247,9 @@ export default function MyParayanamsPage() {
                 <p className="font-sans text-sm text-muted-foreground">No parayanams yet.</p>
               ) : (
                 <div className="space-y-4">
-                  {g.parayanams.map((p) => (
+                  <GroupedParayanamList items={g.parayanams} renderItem={(p) => (
                     <ParayanamBlock key={p.session_id} p={p} mode={mode} isOwner={g.isOwner} />
-                  ))}
+                  )} />
                 </div>
               )}
             </section>

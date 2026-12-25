@@ -109,3 +109,8 @@
 
 
 
+
+# Shared member parayanam grouping
+- [x] Reuse IST grouping across Progress, My Parayanams, the shared garden picker, and home garden cards.
+- [x] Remove garden-list date/completion prefilters that prevent completed history from loading, preserving membership and hidden-state rules.
+- [x] Verify grouping, default selection, and completed garden access with tests; signed-in visual checks unavailable because no preview session can be minted.

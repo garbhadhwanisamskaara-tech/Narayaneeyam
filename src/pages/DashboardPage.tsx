@@ -1,3 +1,5 @@
+import GroupedParayanamList from "@/components/GroupedParayanamList";
+import { defaultGroupParayanam, groupParayanamsByDate } from "@/lib/groupParayanamPicker";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -284,7 +286,7 @@ export default function DashboardPage() {
                       <h3 className="font-display text-base font-semibold text-foreground">{group.group_name}</h3>
                       {group.isOwner && <span className="rounded-full bg-secondary/15 px-2 py-0.5 font-sans text-xs font-semibold text-secondary-foreground">You are the Owner</span>}
                       {group.isOwner && group.parayanams[0] && (
-                        <Button type="button" variant="link" size="sm" className="h-auto px-0" onClick={() => setMemberReport(group.parayanams[0])}>
+                        <Button type="button" variant="link" size="sm" className="h-auto px-0" onClick={() => setMemberReport(defaultGroupParayanam(groupParayanamsByDate(group.parayanams)))}>
                           View each member's progress →
                         </Button>
                       )}
@@ -292,7 +294,7 @@ export default function DashboardPage() {
                     <Link to={`/groups/${group.group_id}`} className="font-sans text-xs font-semibold text-primary hover:underline">Open group</Link>
                   </div>
                   <div className="space-y-2">
-                    {group.parayanams.map((parayanam) => {
+                    <GroupedParayanamList items={group.parayanams} renderItem={(parayanam) => {
                       const stats = parayanam.mine ?? parayanam.aggregate;
                       const total = stats.completed + stats.notCompleted;
                       return (
@@ -311,7 +313,7 @@ export default function DashboardPage() {
                           </Button>
                         </div>
                       );
-                    })}
+                    }} />
                   </div>
                 </div>
               ))}
