@@ -45,7 +45,7 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe("view-only home gardens", () => {
-  it("loads confirmed, active, home-enabled parayanams without removing completed history", async () => {
+  it("loads confirmed, active, home-enabled parayanams", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2026-10-26T17:56:00Z"));
     try {
@@ -108,25 +108,22 @@ describe("view-only home gardens", () => {
     expect(mocks.filters).toHaveBeenCalledWith("groups", "in", "id", ["grp-1"]);
   });
 
-  it("keeps completed gardens in newest-first history and defaults to current", async () => {
+  it("omits completed gardens and defaults to the first current one", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2026-12-25T14:48:00Z"));
     try {
       mocks.sessions = [
         { ...mocks.sessions[0], id: "old", parayanam_name: "Older", start_date: "2026-10-01", end_date: "2026-10-31" },
         { ...mocks.sessions[0], id: "recent", parayanam_name: "Recent", start_date: "2026-12-01", end_date: "2026-12-17" },
-        { ...mocks.sessions[0], id: "current", start_date: "2026-12-20", end_date: null },
+        { ...mocks.sessions[0], id: "current", parayanam_name: "Current", start_date: "2026-12-20", end_date: null },
+        { ...mocks.sessions[0], id: "soon", parayanam_name: "Soon", start_date: "2026-12-26", end_date: null },
       ];
       render(<HomeGardenRollerCard />);
-      await screen.findByRole("button", { name: "Collapse garden: Group – Morning" });
-      const completed = screen.getByText("Completed (2)");
-      expect(completed.parentElement).not.toHaveAttribute("open");
-      fireEvent.click(completed);
-      const titles = Array.from(completed.parentElement!.querySelectorAll("article p[title]"));
-      expect(titles.map(p => p.textContent)).toEqual(["Group – Recent", "Group – Older"]);
-      fireEvent.click(screen.getByRole("button", { name: "Expand garden: Group – Recent" }));
-      fireEvent.click(screen.getByRole("button", { name: "Open garden" }));
-      expect(screen.getByRole("dialog")).toHaveAttribute("data-session", "recent");
+      await screen.findByRole("button", { name: "Collapse garden: Group – Current" });
+      expect(screen.getByText("Group – Soon")).toBeTruthy();
+      expect(screen.queryByText("Completed (2)")).toBeNull();
+      expect(screen.queryByText("Group – Older")).toBeNull();
+      expect(screen.queryByText("Group – Recent")).toBeNull();
     } finally { vi.useRealTimers(); }
   });
 });

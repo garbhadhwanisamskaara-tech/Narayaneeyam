@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import Lotus from "@/components/Lotus";
 import MyGardenDialog from "@/components/MyGardenDialog";
 import GroupedParayanamList from "@/components/GroupedParayanamList";
-import { defaultGroupParayanam, groupParayanamsByDate } from "@/lib/groupParayanamPicker";
+import { groupParayanamsByDate } from "@/lib/groupParayanamPicker";
 import { hiddenHomeGardensToday, hideHomeGardenToday } from "@/lib/homeGardenDismiss";
 
 interface HomeGardenSession {
@@ -216,11 +216,15 @@ export default function HomeGardenRollerCard() {
   useEffect(() => {
     if (!result || result.userId !== userId) return;
     const visible = result.sessions.filter(session => !hiddenHomeGardensToday().includes(session.id));
-    setOpenId(defaultGroupParayanam(groupParayanamsByDate(visible))?.id ?? null);
+    // Home shows only current and upcoming gardens; completed gardens stay in their other views.
+    const { inProgress, startingSoon } = groupParayanamsByDate(visible);
+    setOpenId((inProgress[0] ?? startingSoon[0])?.id ?? null);
   }, [result, userId]);
 
-  const sessions = (result?.userId === userId ? result?.sessions ?? [] : [])
+  const allSessions = (result?.userId === userId ? result?.sessions ?? [] : [])
     .filter((session) => !hiddenToday.includes(session.id));
+  const { inProgress, startingSoon } = groupParayanamsByDate(allSessions);
+  const sessions = [...inProgress, ...startingSoon];
   if (!sessions.length) return null;
 
   return (
