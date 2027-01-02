@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { FileText, Bookmark, Heart, HelpCircle, BookOpen, Settings, Sparkles, Flower2, Route, Footprints, ListChecks, X, Lock } from "lucide-react";
+import { FileText, Bookmark, Heart, HelpCircle, BookOpen, Settings, Sparkles, Flower2, Route, Footprints, ListChecks, X, Users } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "@/contexts/AuthContext";
 import { canOpenPath } from "@/components/RequireAccess";
@@ -11,6 +11,7 @@ interface Props {
 }
 
 const menuItems = [
+  { path: "/groups", label: "My Groups", icon: Users },
   { path: "/script", label: "Script Library", icon: FileText },
   { path: "/parayanam-guide", label: "Parayanam Guide", icon: ListChecks },
   { path: "/journeys", label: "Guided Journeys", icon: Footprints },
@@ -48,20 +49,14 @@ export default function MoreMenu({ open, onClose }: Props) {
               </button>
             </div>
             <nav className="px-3 pb-2 space-y-1">
-              {menuItems.map((item) =>
-                canOpenPath(item.path === "/parayanam-guide" ? "/script" : item.path, { isMember, progressAccess, memberOnlyPaths }) ? (
+              {menuItems.filter((item) =>
+                canOpenPath(item.path === "/parayanam-guide" ? "/script" : item.path, { isMember, progressAccess, memberOnlyPaths }),
+              ).map((item) => (
                   <Link key={item.path} to={item.path} onClick={onClose}
                     className="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-sans text-foreground hover:bg-muted/60 transition-colors">
                     <item.icon className="h-5 w-5 text-muted-foreground" />
                     {item.label}
                   </Link>
-                ) : (
-                  <div key={item.path} aria-disabled="true"
-                    className="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-sans text-foreground opacity-50 cursor-not-allowed select-none">
-                    <item.icon className="h-5 w-5 text-muted-foreground" />
-                    <span className="flex-1">{item.label}</span>
-                    <Lock className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-                  </div>
                 ),
               )}
             </nav>

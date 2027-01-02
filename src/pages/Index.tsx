@@ -22,7 +22,6 @@ import {
   Footprints,
   Route,
   X,
-  Lock,
   Video,
 } from "lucide-react";
 import { getProgress } from "@/lib/progress";
@@ -359,39 +358,25 @@ export default function Index() {
               className="overflow-hidden mt-4"
             >
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {moreFeatures.map((f, i) => (
+                {moreFeatures.filter((f) => canOpenPath(f.path, { isMember, progressAccess, memberOnlyPaths })).map((f, i) => (
                   <motion.div
                     key={f.path}
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: i * 0.05 }}
                   >
-                    {canOpenPath(f.path, { isMember, progressAccess, memberOnlyPaths }) ? (
-                      <Link
-                        to={f.path}
-                        className="group block rounded-xl border border-border bg-card p-5 shadow-md transition-all hover:shadow-gold hover:-translate-y-1"
-                      >
-                        <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-peacock">
-                          <f.icon className="h-5 w-5 text-primary-foreground" />
-                        </div>
-                        <h3 className="font-display text-base font-semibold text-foreground mb-1 group-hover:text-primary transition-colors">
-                          {f.title}
-                        </h3>
-                        <p className="text-xs text-muted-foreground font-sans">{f.desc}</p>
-                      </Link>
-                    ) : (
-                      <div
-                        aria-disabled="true"
-                        className="relative block rounded-xl border border-border bg-card p-5 shadow-md opacity-50 cursor-not-allowed select-none"
-                      >
-                        <Lock className="absolute right-4 top-4 h-4 w-4 text-muted-foreground" aria-hidden="true" />
-                        <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-peacock">
-                          <f.icon className="h-5 w-5 text-primary-foreground" />
-                        </div>
-                        <h3 className="font-display text-base font-semibold text-foreground mb-1">{f.title}</h3>
-                        <p className="text-xs text-muted-foreground font-sans">{f.desc}</p>
+                    <Link
+                      to={f.path}
+                      className="group block rounded-xl border border-border bg-card p-5 shadow-md transition-all hover:shadow-gold hover:-translate-y-1"
+                    >
+                      <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-peacock">
+                        <f.icon className="h-5 w-5 text-primary-foreground" />
                       </div>
-                    )}
+                      <h3 className="font-display text-base font-semibold text-foreground mb-1 group-hover:text-primary transition-colors">
+                        {f.title}
+                      </h3>
+                      <p className="text-xs text-muted-foreground font-sans">{f.desc}</p>
+                    </Link>
                   </motion.div>
                 ))}
               </div>

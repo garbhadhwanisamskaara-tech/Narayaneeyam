@@ -114,3 +114,8 @@
 - [x] Reuse IST grouping across Progress, My Parayanams, the shared garden picker, and home garden cards.
 - [x] Remove garden-list date/completion prefilters that prevent completed history from loading, preserving membership and hidden-state rules.
 - [x] Verify grouping, default selection, and completed garden access with tests; signed-in visual checks unavailable because no preview session can be minted.
+
+# Member navigation visibility
+- [x] Apply the My Groups OR access rule to routes and all requested menus.
+- [x] Hide unavailable feature tiles and the sadhana card when creation is unavailable.
+- [x] Test the access and visibility rules and verify the build; signed-in preview unavailable because the app uses its own accounts.

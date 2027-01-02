@@ -11,6 +11,7 @@ export function canOpenPath(
   path: string,
   a: { isMember: boolean; progressAccess: boolean; memberOnlyPaths: string[] },
 ) {
+  if (matches(path, "/groups")) return a.isMember || a.progressAccess;
   if (PROGRESS_PATHS.some((p) => matches(path, p))) return a.progressAccess;
   if (a.memberOnlyPaths.some((g) => matches(path, g))) return a.isMember;
   return true;

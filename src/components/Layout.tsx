@@ -55,7 +55,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     }
     return false;
   });
-  const { user, displayName, signOut, loading, isEmailVerified, progressAccess } = useAuth();
+  const { user, displayName, signOut, loading, isEmailVerified, isMember, progressAccess } = useAuth();
   const showNithyaRegistration = useNithyaRegistration(loading ? undefined : user?.id, location.pathname);
   const registrationLine = showNithyaRegistration ? (
     <span className="ml-auto block w-fit whitespace-nowrap rounded-full bg-secondary px-2.5 py-0.5 text-right font-sans text-[12px] lg:text-[13px] font-semibold leading-tight text-peacock">
@@ -195,12 +195,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                       My Preferences
                     </Link>
                   </DropdownMenuItem>
-                  <DropdownMenuItem asChild className="cursor-pointer">
-                    <Link to="/groups">
-                      <Users className="mr-2 h-4 w-4" />
-                      My Groups
-                    </Link>
-                  </DropdownMenuItem>
+                  {(isMember || progressAccess) && (
+                    <DropdownMenuItem asChild className="cursor-pointer">
+                      <Link to="/groups">
+                        <Users className="mr-2 h-4 w-4" />
+                        My Groups
+                      </Link>
+                    </DropdownMenuItem>
+                  )}
                   {SUBSCRIPTION_ENABLED && (
                     <DropdownMenuItem asChild className="cursor-pointer">
                       <Link to="/subscribe">
@@ -291,13 +293,15 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   >
                     <SlidersHorizontal className="h-4 w-4" /> My Preferences
                   </Link>
-                  <Link
-                    to="/groups"
-                    onClick={() => setMobileOpen(false)}
-                    className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-sans text-primary-foreground/70"
-                  >
-                    <Users className="h-4 w-4" /> My Groups
-                  </Link>
+                  {(isMember || progressAccess) && (
+                    <Link
+                      to="/groups"
+                      onClick={() => setMobileOpen(false)}
+                      className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-sans text-primary-foreground/70"
+                    >
+                      <Users className="h-4 w-4" /> My Groups
+                    </Link>
+                  )}
                   {SUBSCRIPTION_ENABLED && (
                     <Link
                       to="/subscribe"
